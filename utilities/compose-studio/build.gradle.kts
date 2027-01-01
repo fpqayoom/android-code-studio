@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-  namespace = "\${BuildConfig.packageName}.composestudio"
+  namespace = "${BuildConfig.packageName}.composestudio"
 
   buildFeatures {
     compose = true

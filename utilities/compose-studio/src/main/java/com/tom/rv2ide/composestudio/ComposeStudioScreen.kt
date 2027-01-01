@@ -162,7 +162,7 @@ fun ComposeStudioScreen(onInsert: (String) -> Unit) {
         ) {
           Text("Font size", modifier = Modifier.weight(1f))
           TextButton(onClick = { updateSelected { it.copy(fontSize = (it.fontSize - 1).coerceAtLeast(8)) } }) { Text("−") }
-          Text("\${selected.fontSize} sp")
+          Text("${selected.fontSize} sp")
           TextButton(onClick = { updateSelected { it.copy(fontSize = (it.fontSize + 1).coerceAtMost(72)) } }) { Text("+") }
         }
         Row(
@@ -171,7 +171,7 @@ fun ComposeStudioScreen(onInsert: (String) -> Unit) {
         ) {
           Text("Padding", modifier = Modifier.weight(1f))
           TextButton(onClick = { updateSelected { it.copy(padding = (it.padding - 2).coerceAtLeast(0)) } }) { Text("−") }
-          Text("\${selected.padding} dp")
+          Text("${selected.padding} dp")
           TextButton(onClick = { updateSelected { it.copy(padding = (it.padding + 2).coerceAtMost(64)) } }) { Text("+") }
         }
         Text("Background", style = MaterialTheme.typography.labelSmall,

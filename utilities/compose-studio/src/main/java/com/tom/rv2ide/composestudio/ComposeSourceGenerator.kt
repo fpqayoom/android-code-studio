@@ -34,23 +34,23 @@ object ComposeSourceGenerator {
     val background = color(node.backgroundColor)
     return when (node.type) {
       StudioComponent.Text ->
-        "Text(text = $text, fontSize = \${node.fontSize.coerceIn(8, 72)}.sp, color = $color, modifier = Modifier.fillMaxWidth().padding(\${padding}.dp))"
+        "Text(text = $text, fontSize = ${node.fontSize.coerceIn(8, 72)}.sp, color = $color, modifier = Modifier.fillMaxWidth().padding(${padding}.dp))"
       StudioComponent.Button ->
-        "Button(onClick = {}, modifier = Modifier.fillMaxWidth().padding(\${padding}.dp)) { Text($text) }"
+        "Button(onClick = {}, modifier = Modifier.fillMaxWidth().padding(${padding}.dp)) { Text($text) }"
       StudioComponent.OutlinedButton ->
-        "OutlinedButton(onClick = {}, modifier = Modifier.fillMaxWidth().padding(\${padding}.dp)) { Text($text) }"
+        "OutlinedButton(onClick = {}, modifier = Modifier.fillMaxWidth().padding(${padding}.dp)) { Text($text) }"
       StudioComponent.TextField ->
-        "OutlinedTextField(value = $text, onValueChange = {}, label = { Text($text) }, modifier = Modifier.fillMaxWidth().padding(\${padding}.dp))"
+        "OutlinedTextField(value = $text, onValueChange = {}, label = { Text($text) }, modifier = Modifier.fillMaxWidth().padding(${padding}.dp))"
       StudioComponent.Image ->
-        "Box(modifier = Modifier.fillMaxWidth().height(120.dp).padding(\${padding}.dp), contentAlignment = androidx.compose.ui.Alignment.Center) { Text(\"Image placeholder\") }"
+        "Box(modifier = Modifier.fillMaxWidth().height(120.dp).padding(${padding}.dp), contentAlignment = androidx.compose.ui.Alignment.Center) { Text(\"Image placeholder\") }"
       StudioComponent.Card ->
-        "Card(modifier = Modifier.fillMaxWidth().padding(\${padding}.dp), colors = CardDefaults.cardColors(containerColor = $background)) { Text(text = $text, modifier = Modifier.padding(16.dp), color = $color) }"
+        "Card(modifier = Modifier.fillMaxWidth().padding(${padding}.dp), colors = CardDefaults.cardColors(containerColor = $background)) { Text(text = $text, modifier = Modifier.padding(16.dp), color = $color) }"
       StudioComponent.Row ->
-        "Row(modifier = Modifier.fillMaxWidth().padding(\${padding}.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { Text($text); Text(\"Item 2\") }"
+        "Row(modifier = Modifier.fillMaxWidth().padding(${padding}.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { Text($text); Text(\"Item 2\") }"
       StudioComponent.Column ->
-        "Column(modifier = Modifier.fillMaxWidth().padding(\${padding}.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { Text($text); Text(\"Supporting text\") }"
+        "Column(modifier = Modifier.fillMaxWidth().padding(${padding}.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { Text($text); Text(\"Supporting text\") }"
       StudioComponent.Spacer ->
-        "Spacer(modifier = Modifier.fillMaxWidth().height(\${(padding + 8).coerceIn(8, 96)}.dp))"
+        "Spacer(modifier = Modifier.fillMaxWidth().height(${(padding + 8).coerceIn(8, 96)}.dp))"
     }
   }
 
