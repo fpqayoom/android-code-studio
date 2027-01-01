@@ -143,6 +143,7 @@ include(
   ":utilities:templates-impl",
   ":utilities:treeview",
   ":utilities:uidesigner",
+  ":utilities:compose-studio",
   ":utilities:xml-inflater",
   ":xml:aaptcompiler",
   ":xml:dom",

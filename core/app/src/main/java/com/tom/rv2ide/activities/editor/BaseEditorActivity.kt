@@ -102,6 +102,7 @@ import com.tom.rv2ide.ui.CodeEditorView
 import com.tom.rv2ide.ui.ContentTranslatingDrawerLayout
 import com.tom.rv2ide.ui.SwipeRevealLayout
 import com.tom.rv2ide.uidesigner.UIDesignerActivity
+import com.tom.rv2ide.composestudio.ComposeStudioActivity
 import com.tom.rv2ide.utils.ActionMenuUtils.createMenu
 import com.tom.rv2ide.utils.ApkInstallationSessionCallback
 import com.tom.rv2ide.utils.DialogUtils.newMaterialDialogBuilder
@@ -178,6 +179,7 @@ abstract class BaseEditorActivity :
   internal var installationCallback: ApkInstallationSessionCallback? = null
 
   var uiDesignerResultLauncher: ActivityResultLauncher<Intent>? = null
+  var composeStudioResultLauncher: ActivityResultLauncher<Intent>? = null
   val editorViewModel by viewModels<EditorViewModel>()
 
   internal var _binding: ActivityEditorBinding? = null
@@ -720,6 +722,8 @@ override fun onApplySystemBarInsets(insets: Insets) {
     
     uiDesignerResultLauncher =
         registerForActivityResult(StartActivityForResult(), this::handleUiDesignerResult)
+    composeStudioResultLauncher =
+        registerForActivityResult(StartActivityForResult(), this::handleComposeStudioResult)
 
     setupMemUsageChart()
     watchMemory()
@@ -1246,6 +1250,49 @@ override fun onApplySystemBarInsets(insets: Insets) {
     if (!isDestroying && isFinishing) {
       isDestroying = true
     }
+  }
+
+  private fun handleComposeStudioResult(result: ActivityResult) {
+    if (result.resultCode != RESULT_OK || result.data == null) return
+    val generated = result.data?.getStringExtra(ComposeStudioActivity.EXTRA_GENERATED_SOURCE)
+    if (generated.isNullOrBlank()) return
+    val view = provideCurrentEditor()
+    val document = view?.editor?.text ?: run {
+      log.warn("No Kotlin editor is available for Compose Studio output")
+      return
+    }
+
+    val lines = generated.lines()
+    val imports = lines.filter { it.startsWith("import ") }
+    val body = lines.filterNot { it.startsWith("import ") }.joinToString("\n").trim()
+    val existing = document.toString()
+    val missingImports = imports.filterNot { importLine ->
+      existing.lineSequence().any { it.trim() == importLine }
+    }
+
+    if (missingImports.isNotEmpty()) {
+      val existingLines = existing.lines()
+      val firstImport = existingLines.indexOfFirst { it.trimStart().startsWith("import ") }
+      val packageLine = existingLines.indexOfFirst { it.trimStart().startsWith("package ") }
+      val insertLine = when {
+        firstImport >= 0 -> firstImport
+        packageLine >= 0 -> packageLine + 1
+        else -> 0
+      }.coerceAtMost(document.lineCount - 1)
+      val insertColumn = if (insertLine < document.lineCount) 0 else 0
+      document.replace(
+        insertLine,
+        insertColumn,
+        insertLine,
+        insertColumn,
+        missingImports.joinToString("\n", postfix = "\n")
+      )
+    }
+
+    val endLine = document.lineCount - 1
+    val endColumn = document.getColumnCount(endLine)
+    document.replace(endLine, endColumn, endLine, endColumn, "\n\n$body\n")
+    flashSuccess("Compose UI inserted into the Kotlin file")
   }
 
   private fun handleUiDesignerResult(result: ActivityResult) {

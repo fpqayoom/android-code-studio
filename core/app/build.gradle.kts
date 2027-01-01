@@ -291,6 +291,7 @@ dependencies {
   implementation(projects.utilities.templatesImpl)
   implementation(projects.utilities.treeview)
   implementation(projects.utilities.uidesigner)
+  implementation(projects.utilities.composeStudio)
   implementation(projects.utilities.xmlInflater)
   implementation(projects.xml.aaptcompiler)
   implementation(projects.xml.lsp)

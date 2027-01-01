@@ -38,6 +38,7 @@ import com.tom.rv2ide.actions.etc.IdeConfigurationsAction
 import com.tom.rv2ide.actions.etc.TextActionMenuAction
 import com.tom.rv2ide.actions.etc.LaunchAppAction
 import com.tom.rv2ide.actions.etc.PreviewLayoutAction
+import com.tom.rv2ide.actions.etc.ComposeStudioAction
 import com.tom.rv2ide.actions.etc.ReloadColorSchemesAction
 import com.tom.rv2ide.actions.file.CloseAllFilesAction
 import com.tom.rv2ide.actions.file.CloseFileAction
@@ -78,6 +79,7 @@ class EditorActivityActions {
       registry.registerAction(TextActionMenuAction(context, order++))
       registry.registerAction(SaveFileAction(context, order++))
       registry.registerAction(PreviewLayoutAction(context, order++))
+      registry.registerAction(ComposeStudioAction(context, order++))
       registry.registerAction(FindActionMenu(context, order++))
       registry.registerAction(ProjectSyncAction(context, order++))
       
